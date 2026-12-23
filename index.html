@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نَسِيج | دار أزياء مصرية معاصرة</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231b1916'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='serif' fill='%23f7f4ee'%3E%D9%86%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="متجر نَسِيج للملابس والأزياء المصرية المعاصرة — خامات طبيعية من القطن والكتان المصري، تصاميم هادئة وتوصيل لجميع محافظات مصر مع الدفع عند الاستلام." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- شريط الإعلانات العلوي -->
+  <div class="announcement-bar" role="region" aria-label="عروض المتجر">
+    <span>شحن مجاني للطلبات فوق 2,000 ج.م لجميع محافظات مصر · استبدال واسترجاع مجاني خلال 14 يوماً</span>
+  </div>
+
+  <!-- الهيدر الرئيسي -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-right">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <a href="#top" class="brand-logo" aria-label="نَسِيج الرئيسية">
+          <span class="brand-ar">نَسِيج</span>
+          <span class="brand-en">NASEEJ</span>
+        </a>
+      </div>
+
+      <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#catalog" class="nav-link active" data-nav-cat="all">الكل</a>
+        <a href="#catalog" class="nav-link" data-nav-cat="men">رجالي</a>
+        <a href="#catalog" class="nav-link" data-nav-cat="women">حريمي</a>
+        <a href="#catalog" class="nav-link" data-nav-cat="essentials">الأساسيات</a>
+        <a href="#spotlight" class="nav-link">إطلالة الموسم</a>
+        <a href="#story" class="nav-link">حكايتنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle-btn" aria-label="البحث في المنتجات" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="wishlist-open-btn" aria-label="المفضلة">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+          <span class="action-badge" id="wishlist-count" hidden>0</span>
+        </button>
+        <button class="icon-btn bag-btn" id="cart-open-btn" aria-label="سلة التسوق">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="action-badge" id="cart-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط البحث القابل للفتح -->
+    <div class="search-panel" id="search-panel" hidden>
+      <div class="container search-panel-inner">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" class="search-icon">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input type="search" id="search-input" placeholder="ابحث عن قميص كتان، فستان، بليزر، بنطلون..." aria-label="البحث عن منتج" />
+        <button type="button" class="text-btn" id="search-clear-btn">إغلاق</button>
+      </div>
+    </div>
+
+    <!-- قائمة الموبايل -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <nav aria-label="تنقل الهاتف">
+        <a href="#catalog" data-nav-cat="all">تسوق الكل</a>
+        <a href="#catalog" data-nav-cat="men">ملابس رجالي</a>
+        <a href="#catalog" data-nav-cat="women">ملابس حريمي</a>
+        <a href="#catalog" data-nav-cat="essentials">الأساسيات اليومية</a>
+        <a href="#spotlight">إطلالة الموسم</a>
+        <a href="#story">حكايتنا وخاماتنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- القسم الرئيسي Hero -->
+    <section class="hero-section">
+      <img src="images/hero.jpg" alt="حملة نَسِيج للموسم الجديد في فناء قاهري حجري دافئ" class="hero-img" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="hero-eyebrow">تشكيلة الموسم · القاهرة ٢٠٢٦</p>
+          <h1 class="hero-title">أناقة هادئة<br />بملامح مصرية أصيلة</h1>
+          <p class="hero-desc">قطع يومية مصممة لتدوم طويلاً، منسوجة من أجود خامات القطن المصري طويل التيلة والكتان الطبيعي بألوان الأرض الدافئة.</p>
+          <div class="hero-cta-group">
+            <a href="#catalog" class="btn btn-primary" id="hero-shop-btn">تسوق المجموعة</a>
+            <a href="#story" class="btn btn-outline-light" id="hero-story-btn">اكتشف حكايتنا</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط المميزات السريع -->
+    <section class="trust-strip" aria-label="مميزات المتجر">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-title">قطن وكتان مصري ١٠٠٪</span>
+          <span class="trust-sub">خامات طبيعية تتنفس وتدوم</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-title">توصيل خلال ٢–٤ أيام</span>
+          <span class="trust-sub">لجميع محافظات مصر</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-title">الدفع عند الاستلام أو إنستا باي</span>
+          <span class="trust-sub">تجربة تسوق مرنة وآمنة</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-title">استبدال واسترجاع مجاني</span>
+          <span class="trust-sub">خلال ١٤ يوماً من الاستلام</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الكتالوج والتصفية -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">المجموعة المختارة</p>
+            <h2 class="section-title">قطع صُممت لترافق يومك</h2>
+          </div>
+          <p class="catalog-count" id="catalog-count" aria-live="polite">٦ قطع متاحة</p>
+        </div>
+
+        <!-- شريط الفلاتر والترتيب -->
+        <div class="toolbar">
+          <div class="filter-pills" role="tablist" aria-label="تصفية حسب الفئة">
+            <button type="button" class="pill active" role="tab" aria-selected="true" data-filter="all" id="filter-all">الكل</button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-filter="men" id="filter-men">رجالي</button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-filter="women" id="filter-women">حريمي</button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-filter="essentials" id="filter-essentials">الأساسيات</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <label class="select-wrap" for="size-filter">
+              <span class="sr-only">المقاس</span>
+              <select id="size-filter" aria-label="تصفية حسب المقاس">
+                <option value="all">جميع المقاسات</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+              </select>
+            </label>
+            <label class="select-wrap" for="sort-select">
+              <span class="sr-only">الترتيب</span>
+              <select id="sort-select" aria-label="ترتيب المنتجات">
+                <option value="featured">الأكثر تميزاً</option>
+                <option value="newest">وصل حديثاً</option>
+                <option value="price-asc">السعر: من الأقل للأعلى</option>
+                <option value="price-desc">السعر: من الأعلى للأقل</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- شبكة المنتجات -->
+        <div class="products-grid" id="products-grid"></div>
+
+        <!-- حالة عدم وجود نتائج -->
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="empty-title">لم نجد قطعاً مطابقة لبحثك</p>
+          <p class="empty-sub">جرّب مسح البحث أو اختيار فئة أخرى من المجموعة.</p>
+          <button type="button" class="btn btn-primary" id="reset-filters-btn">عرض جميع القطع</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم إطلالة الموسم (Spotlight Bundle) -->
+    <section class="spotlight-section" id="spotlight">
+      <div class="container spotlight-grid">
+        <div class="spotlight-media">
+          <img src="images/sand-linen-set.jpg" alt="طقم كتان القاهرة الرملي المتكامل" />
+        </div>
+        <div class="spotlight-body">
+          <p class="section-eyebrow">إطلالة الموسم</p>
+          <h2 class="spotlight-title">طقم كتان القاهرة الرملي</h2>
+          <p class="spotlight-desc">
+            تنسيق متكامل يجمع بين الأوفر شيرت الكتاني الرملي، البنطلون الكلاسيكي المريح، والتي شيرت الداخلي من القطن المصري الفاخر.
+            خامة تتنفس في أجواء القاهرة وتمنحك مظهراً متوازناً من الصباح وحتى المساء.
+          </p>
+          <ul class="spotlight-specs">
+            <li>التركيب: ٦٥٪ كتان طبيعي، ٣٥٪ قطن مصري طويل التيلة</li>
+            <li>المقاسات: S · M · L · XL</li>
+            <li>وفر ٤٦٠ ج.م عند طلب الطقم المتكامل</li>
+          </ul>
+          <div class="spotlight-price-row">
+            <span class="price-current">2,490 ج.م</span>
+            <span class="price-old">2,950 ج.م</span>
+          </div>
+          <div class="spotlight-actions">
+            <button type="button" class="btn btn-primary" id="spotlight-add-btn">أضف الطقم للسلة</button>
+            <button type="button" class="btn btn-outline" id="spotlight-view-btn">تفاصيل المقاسات</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الحكاية والخامات -->
+    <section class="story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-body">
+          <p class="section-eyebrow">حكايتنا</p>
+          <h2 class="story-title">ننسج البساطة<br />بخامات مصرية خالدة</h2>
+          <p class="story-desc">
+            وُلدت «نَسِيج» في القاهرة بفكرة واحدة واضحة: تقديم ملابس يومية بقصّات مدروسة وأقمشة طبيعية تشعر بها على بشرتك من اللحظة الأولى.
+            نتعاون مباشرةً مع ورش الغزل والنسيج في المحلة ودمياط لنضمن جودة تدوم موسماً بعد موسم.
+          </p>
+          <div class="story-stats">
+            <div class="stat">
+              <span class="stat-val">١٠٠٪</span>
+              <span class="stat-label">ألياف طبيعية مختارة</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">٢٧</span>
+              <span class="stat-label">محافظة نصل إليها</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">١٤</span>
+              <span class="stat-label">يوماً للاستبدال المجاني</span>
+            </div>
+          </div>
+        </div>
+        <div class="story-media">
+          <img src="images/fabric-detail.jpg" alt="تفاصيل نسيج الصوف والقطن الطبيعي المحبوك عن قرب" />
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم النشرة البريدية -->
+    <section class="newsletter-section">
+      <div class="container newsletter-inner">
+        <div>
+          <h2 class="newsletter-title">كن أول من يعرف عن الإصدارات الجديدة</h2>
+          <p class="newsletter-sub">استخدم كود الخصم <strong>NASEEJ10</strong> للحصول على خصم ١٠٪ على طلبك الأول.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <label for="newsletter-email" class="sr-only">البريد الإلكتروني</label>
+          <input type="email" id="newsletter-email" placeholder="بريدك الإلكتروني" required />
+          <button type="submit" class="btn btn-primary" id="newsletter-submit-btn">اشترك الآن</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <span class="brand-ar">نَسِيج</span>
+          <span class="brand-en">NASEEJ</span>
+        </div>
+        <p class="footer-desc">دار أزياء مصرية معاصرة تحتفي بالخامات الطبيعية والبساطة المتقنة، من القاهرة إلى خزانتك.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>الأقسام</h3>
+        <ul>
+          <li><a href="#catalog" data-nav-cat="all">جميع المنتجات</a></li>
+          <li><a href="#catalog" data-nav-cat="men">ملابس رجالي</a></li>
+          <li><a href="#catalog" data-nav-cat="women">ملابس حريمي</a></li>
+          <li><a href="#catalog" data-nav-cat="essentials">الأساسيات</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>خدمة العملاء</h3>
+        <ul>
+          <li><a href="#story">دليل المقاسات</a></li>
+          <li><a href="#story">سياسة الاستبدال والاسترجاع</a></li>
+          <li><a href="#story">الشحن والتوصيل</a></li>
+          <li><a href="#catalog">كود الخصم: NASEEJ10</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>تواصل معنا</h3>
+        <ul>
+          <li>المعادي والزمالك، القاهرة</li>
+          <li>خدمة العملاء: 19048 (١٠ ص – ١٠ م)</li>
+          <li dir="ltr" class="ltr-text">hello@naseej.eg</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© ٢٠٢٦ نَسِيج للأزياء المعاصرة. جميع الحقوق محفوظة.</p>
+      <p>الأسعار شاملة ضريبة القيمة المضافة · الجنيه المصري (ج.م)</p>
+    </div>
+  </footer>
+
+  <!-- نافذة معاينة المنتج (Quick View Modal) -->
+  <div class="modal-backdrop" id="product-modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+      <button type="button" class="modal-close-btn" id="product-modal-close" aria-label="إغلاق">×</button>
+      <div class="modal-body" id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- درج سلة التسوق (Cart Drawer) -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="سلة التسوق">
+      <div class="drawer-header">
+        <h2>سلة التسوق <span class="drawer-count-label" id="cart-drawer-count"></span></h2>
+        <button type="button" class="icon-btn" id="cart-close-btn" aria-label="إغلاق السلة">×</button>
+      </div>
+
+      <div class="shipping-bar" id="shipping-bar">
+        <p id="shipping-bar-text"></p>
+        <div class="shipping-track"><div class="shipping-fill" id="shipping-fill"></div></div>
+      </div>
+
+      <div class="drawer-body" id="cart-items-container"></div>
+
+      <div class="drawer-footer" id="cart-footer" hidden>
+        <div class="promo-row">
+          <input type="text" id="promo-input" placeholder="كود الخصم (مثال: NASEEJ10)" aria-label="كود الخصم" />
+          <button type="button" class="btn btn-outline" id="promo-apply-btn">تطبيق</button>
+        </div>
+        <p class="promo-feedback" id="promo-feedback" hidden></p>
+
+        <div class="totals-list">
+          <div class="total-row"><span>المجموع الفرعي</span><span id="cart-subtotal">0 ج.م</span></div>
+          <div class="total-row discount-row" id="cart-discount-row" hidden><span>الخصم</span><span id="cart-discount">0 ج.م</span></div>
+          <div class="total-row"><span>الشحن التقديري</span><span id="cart-shipping">65 ج.م</span></div>
+          <div class="total-row grand-total"><span>الإجمالي</span><span id="cart-total">0 ج.م</span></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="checkout-open-btn">إتمام الطلب</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- درج المفضلة (Wishlist Drawer) -->
+  <div class="drawer-backdrop" id="wishlist-backdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="قائمة المفضلة">
+      <div class="drawer-header">
+        <h2>المفضلة</h2>
+        <button type="button" class="icon-btn" id="wishlist-close-btn" aria-label="إغلاق المفضلة">×</button>
+      </div>
+      <div class="drawer-body" id="wishlist-items-container"></div>
+    </aside>
+  </div>
+
+  <!-- نافذة إتمام الطلب (Checkout Modal) -->
+  <div class="modal-backdrop" id="checkout-backdrop" hidden>
+    <div class="modal-dialog checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button type="button" class="modal-close-btn" id="checkout-close-btn" aria-label="إغلاق">×</button>
+      <div id="checkout-content">
+        <h2 class="checkout-title" id="checkout-title">إتمام الطلب</h2>
+        <p class="checkout-sub">أدخل بيانات التوصيل لتأكيد طلبك من نَسِيج.</p>
+        <form id="checkout-form" class="checkout-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="cust-name">الاسم الكامل</label>
+              <input type="text" id="cust-name" required placeholder="مثال: أحمد محمود" />
+            </div>
+            <div class="form-field">
+              <label for="cust-phone">رقم الموبايل</label>
+              <input type="tel" id="cust-phone" required placeholder="01xxxxxxxxx" pattern="^01[0-2,5][0-9]{8}$" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="cust-gov">المحافظة</label>
+              <select id="cust-gov" required>
+                <option value="cairo">القاهرة (شحن 65 ج.م)</option>
+                <option value="giza">الجيزة (شحن 65 ج.م)</option>
+                <option value="alex">الإسكندرية (شحن 85 ج.م)</option>
+                <option value="delta">محافظات الدلتا (شحن 85 ج.م)</option>
+                <option value="upper">الصعيد ومدن القناة (شحن 95 ج.م)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="cust-pay">طريقة الدفع</label>
+              <select id="cust-pay" required>
+                <option value="cod">الدفع عند الاستلام</option>
+                <option value="instapay">تحويل إنستا باي (InstaPay)</option>
+                <option value="card">بطاقة بنكية / ميزة</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="cust-address">العنوان التفصيلي</label>
+            <input type="text" id="cust-address" required placeholder="الشارع، رقم العمارة، الشقة، علامة مميزة" />
+          </div>
+
+          <div class="checkout-summary" id="checkout-summary"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="checkout-submit-btn">تأكيد الطلب الآن</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار Toast -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
